@@ -1,0 +1,16 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block sensitive directories and files on shared hosting
+    RewriteRule ^(app|bootstrap|config|database|resources|routes|storage/app|storage/framework|storage/logs|tests|vendor|Software\ Suite)/ - [F,L]
+    RewriteRule ^(\.env|composer\.(json|lock)|package(-lock)?\.json|artisan|phpunit\.xml|vite\.config\.js) - [F,L]
+
+    # Serve real public files if requested
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^(.*)$ public/$1 [L]
+
+    # Route everything else through public/index.php
+    RewriteRule ^ public/index.php [L]
+</IfModule>

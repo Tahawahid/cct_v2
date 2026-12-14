@@ -1,0 +1,5 @@
+Visit in person - Synced with construction prediction System
+Calling System - Synced with construction prediction System
+Future - Static
+Trashed- Static
+Wait for development - # of months selected after viewing, then it will be interacted with
